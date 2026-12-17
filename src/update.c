@@ -1,0 +1,52 @@
+#include "../include/include.h"
+
+void update(t_player *player)
+{
+    double time = GetFrameTime();
+    if(IsKeyDown(KEY_W))
+        player->pos.y -= time * player->speed;
+    if(IsKeyDown(KEY_S))
+        player->pos.y += time * player->speed;
+    if(IsKeyDown(KEY_A))
+        player->pos.x -= time * player->speed;
+    if(IsKeyDown(KEY_D))
+        player->pos.x += time * player->speed;
+    if(IsKeyDown(KEY_LEFT_SHIFT))
+        player->speed = RUN;
+    else
+        player->speed = WALK;
+    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        player->fishing_rod.is_throwing += time * THROWING_SPEED;
+    else
+        player->fishing_rod.is_throwing -= time * THROWING_SPEED;
+
+    if (player->fishing_rod.is_throwing > 200)
+        player->fishing_rod.is_throwing = 200;
+    if (player->fishing_rod.is_throwing < 0)
+        player->fishing_rod.is_throwing = 0;
+    printf("throwing speed : %f\n", player->fishing_rod.is_throwing);
+}
+
+// "Bot" for the rectangle to aim, it choice a value between -2, 2 and it multiply by his SPEED value
+// To choose if it goes up/little/big, down, stay
+void update_fish(t_fishing_rod *fishing_rod)
+{
+    float dt = GetFrameTime();
+    fishing_rod->fish_timer -= dt;
+
+    printf("dt = %f\n", fishing_rod->fish_timer);
+    if (fishing_rod->fish_timer <= 0)
+    {
+        int old_velocity = fishing_rod->fish_velocity;
+        fishing_rod->fish_velocity = GetRandomValue(-2, 2) * FISH_SPEED;   // 5 Possibilité descend, un peu, beaucoup/monte, un peu, beaucoup/attend
+        while(fishing_rod->fish_velocity == old_velocity)                           // Reroll if there is a same value of previous velocity
+            fishing_rod->fish_velocity = GetRandomValue(-2, 2) * FISH_SPEED;
+        fishing_rod->fish_timer = GetRandomValue(2, 6) / 10.0f;           // ~0.3-0.8sec
+    }
+
+    fishing_rod->fish_pos += fishing_rod->fish_velocity * dt;   // Apply the velocity to position of rectangle fish
+    if(fishing_rod->fish_pos < 50)                              // Min Bottom UI
+        fishing_rod->fish_pos = 50;
+    if(fishing_rod->fish_pos > 200)                             // Max Top UI
+        fishing_rod->fish_pos = 200;
+}
