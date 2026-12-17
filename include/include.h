@@ -20,7 +20,10 @@ typedef struct s_fishing_rod {
     float     is_throwing;      // Value of catching fish with holding left click
     float     fish_pos;         // Position of yellow rectangle (fish)
     float     fish_velocity;    // Velocity of fish
-    float     fish_timer;       // Time of each choice(up, down, stay)
+    float     fish_timer;       // How long each choice goes(up, down, stay)
+    float     catch_timer;      // Time to catch a fish
+    Vector2   hook_pos;
+    bool      is_fishing;
 }           t_fishing_rod;
 
 typedef struct s_player {
@@ -34,17 +37,20 @@ typedef struct s_game {
 }           t_game;
 
 // --- Rect ---
-bool hover_rectangle(t_player player);
+bool hover_rectangle(t_player player);              // Return is the rectangle hook collide with the fish rect
 Rectangle get_hook_rect(t_player player);
 Rectangle get_fish_rect(t_player player);
+Rectangle get_throw_rect(t_player player);
 
 // Update
-void update_fish(t_fishing_rod *fishing_rod);
-void update(t_player *player);
+void update_fish(t_player *player);                 // Mechanic for fishing, update timer
+void update(t_player *player);                      // Update movement, timer, action
+void update_throw_hook(t_player *player);           // Throw hook
 
 // Draw
-void draw(t_player player);
-void draw_player(t_player player);
-void draw_progress_fishing_bar(t_player player);
+void draw(t_player player);                         // Draw Player, UI, Timer...
+
+// Utils
+t_player *get_player(void);
 
 #endif

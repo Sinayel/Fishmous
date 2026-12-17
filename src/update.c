@@ -27,12 +27,44 @@ void update(t_player *player)
     printf("throwing speed : %f\n", player->fishing_rod.is_throwing);
 }
 
+void update_throw_hook(t_player *player)
+{
+    if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+        player->fishing_rod.is_fishing = false;
+        return;
+    }
+    if(!IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+        return;
+
+    player->fishing_rod.hook_pos.x = player->pos.x;
+    if(player->fishing_rod.is_throwing <= 73){
+        player->fishing_rod.hook_pos.y = player->pos.y - GetRandomValue(80, 150);
+        player->fishing_rod.hook_pos.x = player->pos.x + GetRandomValue(-10, 10);
+    }    
+    else if(player->fishing_rod.is_throwing <= 146){
+        player->fishing_rod.hook_pos.y = player->pos.y - GetRandomValue(150, 200);
+        player->fishing_rod.hook_pos.x = player->pos.x + GetRandomValue(-10, 10);
+    }
+    else{
+        player->fishing_rod.hook_pos.y = player->pos.y - GetRandomValue(200, 300);
+        player->fishing_rod.hook_pos.x = player->pos.x + GetRandomValue(-10, 10);
+        if(player->fishing_rod.catch_timer <= 0)
+            player->fishing_rod.catch_timer = 5.0;
+    }
+
+    player->fishing_rod.is_fishing = true;
+}
+
 // "Bot" for the rectangle to aim, it choice a value between -2, 2 and it multiply by his SPEED value
 // To choose if it goes up/little/big, down, stay
-void update_fish(t_fishing_rod *fishing_rod)
-{
+void update_fish(t_player *player)
+{   
+    t_fishing_rod *fishing_rod = &player->fishing_rod;
     float dt = GetFrameTime();
     fishing_rod->fish_timer -= dt;
+
+    if(hover_rectangle(*player))
+        fishing_rod->catch_timer -= dt;
 
     printf("dt = %f\n", fishing_rod->fish_timer);
     if (fishing_rod->fish_timer <= 0)
@@ -43,8 +75,8 @@ void update_fish(t_fishing_rod *fishing_rod)
             fishing_rod->fish_velocity = GetRandomValue(-2, 2) * FISH_SPEED;
         fishing_rod->fish_timer = GetRandomValue(2, 6) / 10.0f;           // ~0.3-0.8sec
     }
-
     fishing_rod->fish_pos += fishing_rod->fish_velocity * dt;   // Apply the velocity to position of rectangle fish
+    
     if(fishing_rod->fish_pos < 50)                              // Min Bottom UI
         fishing_rod->fish_pos = 50;
     if(fishing_rod->fish_pos > 200)                             // Max Top UI
