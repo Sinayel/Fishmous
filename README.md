@@ -13,7 +13,7 @@ Fishmous is a 2D fishing game where the fish are famous people.
 ### Player
 - [x] Move around the map
 - [x] Charge the throw with a progress bar
-- [ ] Throw the bait on release (more charge = further throw)
+- [X] Throw the bait on release (more charge = further throw)
 - [ ] Reel the bait back in
 - [ ] Player sprite and animations
 
@@ -30,8 +30,8 @@ Fishmous is a 2D fishing game where the fish are famous people.
 - [ ] Draw the famous fish
 
 ### Catching
-- [ ] Box that goes up on left click and drops on release
-- [ ] Fish that moves up and down the bar
+- [X] Box that goes up on left click and drops on release
+- [X] Fish that moves up and down the bar
 - [ ] Catch meter: fills when the fish is in the box, drains when it isn't
 - [ ] Win or lose the fish
 
