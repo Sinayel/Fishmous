@@ -8,6 +8,16 @@ Fishmous is a 2D fishing game where the fish are famous people.
 2. **Wait:** give the fish some time to bite.
 3. **Catch:** once something bites, a progress bar appears with a box inside. Hold left click to move the box up, release to let it drop, and keep it on target to land your catch.
 
+## Images
+
+![Level of throwing](img/throwing_level.gif)
+\
+*(it throw on 3different type of random range)*
+
+![Catching fish](img/catch.gif)
+\
+*(You have to stay 5sec in the yellow box)*
+
 ## Roadmap
 
 ### Player
