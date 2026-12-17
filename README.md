@@ -1,4 +1,4 @@
-# Fishmous (working branch)
+# Fishmous
 
 Fishmous is a 2D fishing game where the fish are famous people.
 
