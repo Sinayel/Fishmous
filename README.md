@@ -31,6 +31,7 @@
   <a href="#-how-to-play">How to play</a> •
   <a href="#-gameplay">Gameplay</a> •
   <a href="#-getting-started">Getting started</a> •
+  <a href="#-progress">Progress</a> •
   <a href="#%EF%B8%8F-roadmap">Roadmap</a>
 </p>
 
@@ -77,6 +78,30 @@ make
 | `make clean` | 🧹 Remove object files |
 | `make fclean` | 🗑️ Remove object files and the binary |
 | `make re` | 🔁 Rebuild from scratch |
+
+## 📊 Progress
+
+<p align="center">
+  <img src="https://img.shields.io/badge/progress-~20%25-26c6da?style=for-the-badge" alt="Progress" />
+  <img src="https://img.shields.io/badge/remaining-~80%25-00838f?style=for-the-badge" alt="Remaining" />
+  <img src="https://img.shields.io/badge/ETA-10--15%20days-01579b?style=for-the-badge" alt="ETA" />
+</p>
+
+<p align="center"><code>🎣 ████░░░░░░░░░░░░░░░░ ~20%</code></p>
+
+> [!TIP]
+> The roadmap says **5 / 22**, but the hardest part of the pond is still ahead: the core casting is done, the fish, lakes and progression aren't.
+
+| Area | What's left | Progress | Estimate |
+|---|---|:---:|:---:|
+| 🪝 **Catching** | Catch meter that fills & drains, win / lose, reel in | `▓▓▓▓▓░░░░░` | ~1 day |
+| 🐠 **Fish** | Random bite delay, fish data, rarity-based picking | `░░░░░░░░░░` | 1–2 days |
+| 🏞️ **Lakes** | Water collision, bait-in-water check, new lakes & unlocks | `░░░░░░░░░░` | 2–3 days |
+| 🎒 **Progression** | Inventory, shop & better rods, save / load | `░░░░░░░░░░` | ~3 days |
+| ✨ **Polish** | Main menu, pause, sounds & music | `░░░░░░░░░░` | 1–2 days |
+| 🎨 **Art** | Player sprite & animations, famous fish, scenery | `░░░░░░░░░░` | 2–4 days |
+
+<sub>⏱️ Estimate based on ~4–6 h of work per day. Art and save/load are the biggest unknowns: keep them simple and the pond gets finished sooner.</sub>
 
 ## 🗺️ Roadmap
 
