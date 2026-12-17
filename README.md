@@ -1,57 +1,149 @@
-# Fishmous (working branch)
+<!-- 🌊 Header -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=220&section=header&text=🎣%20Fishmous&fontSize=70&fontColor=e0f7fa&animation=fadeIn&fontAlignY=38&desc=The%20pond%20where%20the%20fish%20are%20famous&descAlignY=58&descSize=20" alt="Fishmous" />
+</p>
 
-Fishmous is a 2D fishing game where the fish are famous people.
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=800&color=4FC3F7&center=true&vCenter=true&width=520&lines=Cast+your+line...;Wait+for+a+bite...;Hook+a+celebrity+%F0%9F%90%9F;Don't+let+it+get+away!" alt="Typing animation" />
+</p>
 
-## How to play
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C" />
+  <img src="https://img.shields.io/badge/Engine-raylib-1e88e5?style=for-the-badge&logo=raylib&logoColor=white" alt="raylib" />
+  <img src="https://img.shields.io/badge/Build-Makefile-0277bd?style=for-the-badge&logo=gnu&logoColor=white" alt="Makefile" />
+  <img src="https://img.shields.io/badge/Platform-Linux-01579b?style=for-the-badge&logo=linux&logoColor=white" alt="Linux" />
+</p>
 
-1. **Cast:** hold left click to charge your throw, then release to send your bait into the pond.
-2. **Wait:** give the fish some time to bite.
-3. **Catch:** once something bites, a progress bar appears with a box inside. Hold left click to move the box up, release to let it drop, and keep it on target to land your catch.
+<p align="center">
+  <img src="https://img.shields.io/badge/status-🐟%20work%20in%20progress-26c6da?style=flat-square" alt="Status" />
+  <img src="https://img.shields.io/badge/roadmap-5%20%2F%2022%20caught-4dd0e1?style=flat-square" alt="Roadmap progress" />
+  <img src="https://img.shields.io/github/last-commit/Sinayel/Fishmous?style=flat-square&color=0097a7&label=last%20cast" alt="Last commit" />
+  <img src="https://img.shields.io/github/repo-size/Sinayel/Fishmous?style=flat-square&color=00838f&label=net%20weight" alt="Repo size" />
+  <img src="https://img.shields.io/github/stars/Sinayel/Fishmous?style=flat-square&color=006064&label=⭐%20stars" alt="Stars" />
+</p>
 
-## Images
+<p align="center">
+  <b>Fishmous</b> is a 2D fishing game where the fish are <i>famous people</i>.<br/>
+  Grab your rod, cast into the pond, and see which celebrity takes the bait.
+</p>
 
-![Level of throwing](img/throwing_level.gif)
-\
-*(it throw on 3different type of random range)*
+<p align="center">
+  <a href="#-how-to-play">How to play</a> •
+  <a href="#-gameplay">Gameplay</a> •
+  <a href="#-getting-started">Getting started</a> •
+  <a href="#%EF%B8%8F-roadmap">Roadmap</a>
+</p>
 
-![Catching fish](img/catch.gif)
-\
-*(You have to stay 5sec in the yellow box)*
+<p align="center">〰️〰️〰️〰️〰️ 🐟 〰️〰️〰️〰️〰️ 🐠 〰️〰️〰️〰️〰️ 🐡 〰️〰️〰️〰️〰️</p>
 
-## Roadmap
+## 🎣 How to play
 
-### Player
+| Step | Action | What happens |
+|:---:|---|---|
+| 🪝 **1. Cast** | Hold **left click**, then release | Charge your throw and send the bait into the pond |
+| ⏳ **2. Wait** | Be patient… | Give the fish some time to bite |
+| 🐟 **3. Catch** | Hold / release **left click** | A bar appears with a box inside: hold to move the box up, release to let it drop, and keep it on the fish to land your catch |
+
+## 🌊 Gameplay
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="img/throwing_level.gif" alt="Level of throwing" /><br/>
+      <sub><b>🪝 Casting</b> — the throw lands at one of 3 random ranges</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="img/catch.gif" alt="Catching fish" /><br/>
+      <sub><b>🐟 Catching</b> — stay 5 seconds in the yellow box</sub>
+    </td>
+  </tr>
+</table>
+
+## 🚀 Getting started
+
+> [!NOTE]
+> You need [raylib](https://www.raylib.com/) installed on your system (`-lraylib`).
+
+```bash
+git clone git@github.com:Sinayel/Fishmous.git
+cd Fishmous
+make
+./Fishmous
+```
+
+| Command | Description |
+|---|---|
+| `make` | 🛠️ Build the game |
+| `make clean` | 🧹 Remove object files |
+| `make fclean` | 🗑️ Remove object files and the binary |
+| `make re` | 🔁 Rebuild from scratch |
+
+## 🗺️ Roadmap
+
+<details open>
+<summary><b>🧍 Player</b> — 3 / 5</summary>
+
 - [x] Move around the map
 - [x] Charge the throw with a progress bar
-- [X] Throw the bait on release (more charge = further throw)
+- [x] Throw the bait on release (more charge = further throw)
 - [ ] Reel the bait back in
 - [ ] Player sprite and animations
 
-### Lakes
+</details>
+
+<details open>
+<summary><b>🏞️ Lakes</b> — 0 / 4</summary>
+
 - [ ] First lake, with water the player can't walk on
 - [ ] Detect whether the bait lands in the water
 - [ ] More lakes, each with its own fish
 - [ ] Unlock new lakes by catching fish
 
-### Fish
+</details>
+
+<details open>
+<summary><b>🐠 Fish</b> — 0 / 4</summary>
+
 - [ ] Random wait before a bite
 - [ ] Fish data: name, sprite, rarity, difficulty, price
 - [ ] Pick a random fish based on lake and rarity
 - [ ] Draw the famous fish
 
-### Catching
-- [X] Box that goes up on left click and drops on release
-- [X] Fish that moves up and down the bar
+</details>
+
+<details open>
+<summary><b>🪝 Catching</b> — 2 / 4</summary>
+
+- [x] Box that goes up on left click and drops on release
+- [x] Fish that moves up and down the bar
 - [ ] Catch meter: fills when the fish is in the box, drains when it isn't
 - [ ] Win or lose the fish
 
-### Progression
+</details>
+
+<details open>
+<summary><b>🎒 Progression</b> — 0 / 3</summary>
+
 - [ ] Inventory and collection of caught fish
 - [ ] Sell fish and buy better rods
 - [ ] Save and load
 
-### Polish
+</details>
+
+<details open>
+<summary><b>✨ Polish</b> — 0 / 2</summary>
+
 - [ ] Main menu and pause
 - [ ] Sounds and music
 
-Made in C with raylib.
+</details>
+
+<p align="center">
+  <br/>
+  <b>Made in C with <a href="https://www.raylib.com/">raylib</a></b> 🐟
+</p>
+
+<!-- 🌊 Footer -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,50:203a43,100:0f2027&height=120&section=footer" alt="" />
+</p>
