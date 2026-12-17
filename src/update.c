@@ -15,7 +15,9 @@ void update(t_player *player)
         player->speed = RUN;
     else
         player->speed = WALK;
-    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+    if (player->fishing_rod.wait_timer > 0)                 // Cooldown after a catch
+        player->fishing_rod.wait_timer -= time;
+    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && player->fishing_rod.wait_timer <= 0)
         player->fishing_rod.is_throwing += time * THROWING_SPEED;
     else
         player->fishing_rod.is_throwing -= time * THROWING_SPEED;
@@ -29,6 +31,8 @@ void update(t_player *player)
 
 void update_throw_hook(t_player *player)
 {
+    if(player->fishing_rod.wait_timer > 0)                  // Can't throw during the cooldown
+        return;
     if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
         player->fishing_rod.is_fishing = false;
         return;
@@ -65,6 +69,8 @@ void update_fish(t_player *player)
 
     if(hover_rectangle(*player))
         fishing_rod->catch_timer -= dt;
+    if(fishing_rod->catch_timer <= 0)                       // Fish caught: wait 3sec
+        fishing_rod->wait_timer = 3.0;
 
     printf("dt = %f\n", fishing_rod->fish_timer);
     if (fishing_rod->fish_timer <= 0)

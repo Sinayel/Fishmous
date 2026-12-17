@@ -22,6 +22,7 @@ typedef struct s_fishing_rod {
     float     fish_velocity;    // Velocity of fish
     float     fish_timer;       // How long each choice goes(up, down, stay)
     float     catch_timer;      // Time to catch a fish
+    float     wait_timer;       // Cooldown after a fish is caught
     Vector2   hook_pos;
     bool      is_fishing;
 }           t_fishing_rod;

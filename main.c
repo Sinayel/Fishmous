@@ -11,6 +11,7 @@ static t_game init(t_game *game)
     game->player.fishing_rod.fish_velocity = 0;
     game->player.fishing_rod.fish_timer = 0;
     game->player.fishing_rod.catch_timer = 0;
+    game->player.fishing_rod.wait_timer = 0;
     game->player.fishing_rod.is_fishing = false;
     game->player.fishing_rod.hook_pos.x = 50;
     game->player.fishing_rod.hook_pos.y = 50;
