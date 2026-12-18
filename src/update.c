@@ -76,6 +76,8 @@ void update_fish(t_player *player)
     {
         fishing_rod->wait_timer = 3.0;
         fishing_rod->is_fishing = false;
+        if(fishing_rod->catch_timer <= 0)
+            fishing_rod->is_catch++;
     }
     printf("dt = %f\n", fishing_rod->fish_timer);
     if (fishing_rod->fish_timer <= 0)
