@@ -47,15 +47,19 @@
 
 ## 🌊 Gameplay
 
+<p align="center">
+  <img src="img/screenshot.png" alt="Fishmous screenshot" width="90%" />
+</p>
+
 <table>
   <tr>
     <td align="center" width="50%">
       <img src="img/throwing_level.gif" alt="Level of throwing" /><br/>
-      <sub><b>🪝 Casting</b> — the throw lands at one of 3 random ranges</sub>
+      <sub><b>🪝 Casting</b> — walk to the dock, charge the bar and throw at one of 3 ranges</sub>
     </td>
     <td align="center" width="50%">
       <img src="img/catch.gif" alt="Catching fish" /><br/>
-      <sub><b>🐟 Catching</b> — stay 5 seconds in the yellow box</sub>
+      <sub><b>🐟 Catching</b> — keep the box on the golden fish before it gets away</sub>
     </td>
   </tr>
 </table>
