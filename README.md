@@ -16,7 +16,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-🐟%20work%20in%20progress-26c6da?style=flat-square" alt="Status" />
-  <img src="https://img.shields.io/badge/roadmap-5%20%2F%2022%20caught-4dd0e1?style=flat-square" alt="Roadmap progress" />
+  <img src="https://img.shields.io/badge/roadmap-12%20%2F%2028%20caught-4dd0e1?style=flat-square" alt="Roadmap progress" />
   <img src="https://img.shields.io/github/last-commit/Sinayel/Fishmous?style=flat-square&color=0097a7&label=last%20cast" alt="Last commit" />
   <img src="https://img.shields.io/github/repo-size/Sinayel/Fishmous?style=flat-square&color=00838f&label=net%20weight" alt="Repo size" />
   <img src="https://img.shields.io/github/stars/Sinayel/Fishmous?style=flat-square&color=006064&label=⭐%20stars" alt="Stars" />
@@ -41,9 +41,11 @@
 
 | Step | Action | What happens |
 |:---:|---|---|
-| 🪝 **1. Cast** | Hold **left click**, then release | Charge your throw and send the bait into the pond |
-| ⏳ **2. Wait** | Be patient… | Give the fish some time to bite |
-| 🐟 **3. Catch** | Hold / release **left click** | A bar appears with a box inside: hold to move the box up, release to let it drop, and keep it on the fish to land your catch |
+| 🚣 **0. Move** | **W A S D**, hold **Shift** to row faster | Paddle your little boat around the lake |
+| 🪝 **1. Cast** | Hold **left click**, then release | A green → yellow → red bar fills up: the higher it goes, the further you throw. Only a long cast (red) can hook a fish |
+| ⏳ **2. Wait** | Be patient… | The bobber floats for 5 seconds before a fish bites. Click again to reel in and cancel |
+| 🐟 **3. Catch** | Hold / release **left click** | A bar appears with a hook inside: hold to move it up, release to let it drop. Keep it on the fish for 3 seconds before the fish's life runs out |
+| 😌 **4. Rest** | — | After a catch (or an escape) you wait 3 seconds before the next cast |
 
 ## 🌊 Gameplay
 
@@ -86,37 +88,38 @@ make
 ## 📊 Progress
 
 <p align="center">
-  <img src="https://img.shields.io/badge/progress-~20%25-26c6da?style=for-the-badge" alt="Progress" />
-  <img src="https://img.shields.io/badge/remaining-~80%25-00838f?style=for-the-badge" alt="Remaining" />
-  <img src="https://img.shields.io/badge/ETA-10--15%20days-01579b?style=for-the-badge" alt="ETA" />
+  <img src="https://img.shields.io/badge/progress-~35%25-26c6da?style=for-the-badge" alt="Progress" />
+  <img src="https://img.shields.io/badge/remaining-~65%25-00838f?style=for-the-badge" alt="Remaining" />
+  <img src="https://img.shields.io/badge/ETA-7--11%20days-01579b?style=for-the-badge" alt="ETA" />
 </p>
 
-<p align="center"><code>🎣 ████░░░░░░░░░░░░░░░░ ~20%</code></p>
+<p align="center"><code>🎣 ███████░░░░░░░░░░░░░ ~35%</code></p>
 
 > [!TIP]
-> The roadmap says **5 / 22**, but the hardest part of the pond is still ahead: the core casting is done, the fish, lakes and progression aren't.
+> The roadmap says **12 / 28**: casting, the bite and the catching mini-game now work from start to finish, and the lake has its art and an animated water shader. What's left is the content: famous fish, water collision, more lakes and progression.
 
 | Area | What's left | Progress | Estimate |
 |---|---|:---:|:---:|
-| 🪝 **Catching** | Catch meter that fills & drains, win / lose, reel in | `▓▓▓▓▓░░░░░` | ~1 day |
-| 🐠 **Fish** | Random bite delay, fish data, rarity-based picking | `░░░░░░░░░░` | 1–2 days |
-| 🏞️ **Lakes** | Water collision, bait-in-water check, new lakes & unlocks | `░░░░░░░░░░` | 2–3 days |
+| 🪝 **Catching** | Done ✅ (balancing only) | `▓▓▓▓▓▓▓▓▓▓` | — |
+| 🐠 **Fish** | Random bite delay, fish data, rarity-based picking | `▓▓░░░░░░░░` | 1–2 days |
+| 🏞️ **Lakes** | Water collision, bait-in-water check, new lakes & unlocks | `▓░░░░░░░░░` | 2–3 days |
 | 🎒 **Progression** | Inventory, shop & better rods, save / load | `░░░░░░░░░░` | ~3 days |
 | ✨ **Polish** | Main menu, pause, sounds & music | `░░░░░░░░░░` | 1–2 days |
-| 🎨 **Art** | Player sprite & animations, famous fish, scenery | `░░░░░░░░░░` | 2–4 days |
+| 🎨 **Art** | Famous fish sprites, menus | `▓▓▓▓▓▓░░░░` | 1–2 days |
 
 <sub>⏱️ Estimate based on ~4–6 h of work per day. Art and save/load are the biggest unknowns: keep them simple and the pond gets finished sooner.</sub>
 
 ## 🗺️ Roadmap
 
 <details open>
-<summary><b>🧍 Player</b> — 3 / 5</summary>
+<summary><b>🧍 Player</b> — 4 / 6</summary>
 
-- [x] Move around the map
+- [x] Move around the map (same speed in every direction, Shift to go faster)
 - [x] Charge the throw with a progress bar
 - [x] Throw the bait on release (more charge = further throw)
-- [ ] Reel the bait back in
-- [ ] Player sprite and animations
+- [x] Player sprite: a fisherman in a little boat that gently rocks on the water
+- [ ] Reel the bait back in (with an animation)
+- [ ] Can't leave the water / walk on the shore
 
 </details>
 
@@ -131,9 +134,10 @@ make
 </details>
 
 <details open>
-<summary><b>🐠 Fish</b> — 0 / 4</summary>
+<summary><b>🐠 Fish</b> — 1 / 5</summary>
 
-- [ ] Random wait before a bite
+- [x] Wait before a bite (5 s after a long cast)
+- [ ] Make the bite delay random
 - [ ] Fish data: name, sprite, rarity, difficulty, price
 - [ ] Pick a random fish based on lake and rarity
 - [ ] Draw the famous fish
@@ -141,12 +145,22 @@ make
 </details>
 
 <details open>
-<summary><b>🪝 Catching</b> — 2 / 4</summary>
+<summary><b>🪝 Catching</b> — 5 / 5</summary>
 
 - [x] Box that goes up on left click and drops on release
 - [x] Fish that moves up and down the bar
-- [ ] Catch meter: fills when the fish is in the box, drains when it isn't
-- [ ] Win or lose the fish
+- [x] Catch timer: goes down only while the fish is in the box
+- [x] Win or lose the fish (the fish's life runs out = it gets away)
+- [x] 3 second rest after each catch
+
+</details>
+
+<details open>
+<summary><b>🎨 Art</b> — 2 / 3</summary>
+
+- [x] Pixel-art lake background with an animated water shader
+- [x] Textures for the fishing UI (throw bar, catch bar, fish, hook, bobber)
+- [ ] Menus and HUD
 
 </details>
 
