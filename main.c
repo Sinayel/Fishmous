@@ -10,6 +10,7 @@ static t_game init(t_game *game)
     game->player.fishing_rod.fish_pos = 120;
     game->player.fishing_rod.fish_velocity = 0;
     game->player.fishing_rod.fish_timer = 0;
+    game->player.fishing_rod.fish_life = 100.0;
     game->player.fishing_rod.catch_timer = 0;
     game->player.fishing_rod.wait_timer = 0;
     game->player.fishing_rod.is_fishing = false;
@@ -30,7 +31,7 @@ int main(void)
     {
         update(&game.player);
         update_throw_hook(&game.player);
-        if(game.player.fishing_rod.catch_timer > 0)
+        if(game.player.fishing_rod.catch_timer > 0 && game.player.fishing_rod.fish_life > 0)
             update_fish(&game.player);
         draw(game.player);
     }

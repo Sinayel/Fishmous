@@ -3,6 +3,10 @@
 void update(t_player *player)
 {
     double time = GetFrameTime();
+    if(IsKeyDown(KEY_LEFT_SHIFT))
+        player->speed = RUN;
+    else
+        player->speed = WALK;
     if(IsKeyDown(KEY_W))
         player->pos.y -= time * player->speed;
     if(IsKeyDown(KEY_S))
@@ -11,16 +15,13 @@ void update(t_player *player)
         player->pos.x -= time * player->speed;
     if(IsKeyDown(KEY_D))
         player->pos.x += time * player->speed;
-    if(IsKeyDown(KEY_LEFT_SHIFT))
-        player->speed = RUN;
-    else
-        player->speed = WALK;
     if (player->fishing_rod.wait_timer > 0)                 // Cooldown after a catch
         player->fishing_rod.wait_timer -= time;
     if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && player->fishing_rod.wait_timer <= 0)
         player->fishing_rod.is_throwing += time * THROWING_SPEED;
-    else
+    else{
         player->fishing_rod.is_throwing -= time * THROWING_SPEED;
+    }
 
     if (player->fishing_rod.is_throwing > 200)
         player->fishing_rod.is_throwing = 200;
@@ -33,6 +34,8 @@ void update_throw_hook(t_player *player)
 {
     if(player->fishing_rod.wait_timer > 0)                  // Can't throw during the cooldown
         return;
+    if(player->fishing_rod.catch_timer > 0 && player->fishing_rod.fish_life > 0)
+        return;                                             // Can't throw during the mini-game
     if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
         player->fishing_rod.is_fishing = false;
         return;
@@ -52,11 +55,10 @@ void update_throw_hook(t_player *player)
     else{
         player->fishing_rod.hook_pos.y = player->pos.y - GetRandomValue(200, 300);
         player->fishing_rod.hook_pos.x = player->pos.x + GetRandomValue(-10, 10);
-        if(player->fishing_rod.catch_timer <= 0)
-            player->fishing_rod.catch_timer = 5.0;
+        player->fishing_rod.catch_timer = CATCH_TIMER;
+        player->fishing_rod.fish_life = 100;
     }
-
-    player->fishing_rod.is_fishing = true;
+    player->fishing_rod.is_fishing = true;                  // Bobber is in the water
 }
 
 // "Bot" for the rectangle to aim, it choice a value between -2, 2 and it multiply by his SPEED value
@@ -66,12 +68,15 @@ void update_fish(t_player *player)
     t_fishing_rod *fishing_rod = &player->fishing_rod;
     float dt = GetFrameTime();
     fishing_rod->fish_timer -= dt;
+    fishing_rod->fish_life -= dt * LIFE_FISH_SPEED;
 
     if(hover_rectangle(*player))
         fishing_rod->catch_timer -= dt;
-    if(fishing_rod->catch_timer <= 0)                       // Fish caught: wait 3sec
+    if(fishing_rod->catch_timer <= 0 || fishing_rod->fish_life <= 0)  // Fish caught or escaped: wait 3sec
+    {
         fishing_rod->wait_timer = 3.0;
-
+        fishing_rod->is_fishing = false;
+    }
     printf("dt = %f\n", fishing_rod->fish_timer);
     if (fishing_rod->fish_timer <= 0)
     {

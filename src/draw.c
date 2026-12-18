@@ -38,11 +38,14 @@ void draw(t_player player)
         ClearBackground(RAYWHITE);
         draw_player(player);
         draw_throw_fishing_bar(player);
-        if(player.fishing_rod.catch_timer > 0)
+        if(player.fishing_rod.catch_timer > 0 && player.fishing_rod.fish_life > 0)
             draw_progress_fishing_bar(player);
-        if(player.fishing_rod.is_fishing && player.fishing_rod.catch_timer <= 0)
+        else if(player.fishing_rod.is_fishing)
             draw_hook(player.fishing_rod);
+        
         DrawText(TextFormat("timer: %.2f", player.fishing_rod.fish_timer), 10, 10, 20, BLACK);
         DrawText(TextFormat("catch: %.2f", player.fishing_rod.catch_timer), 10, 30, 20, BLACK);
+        DrawText(TextFormat("fish life: %.2f", player.fishing_rod.fish_life), 125, 10, 20, BLACK);
+        DrawText(TextFormat("wait: %.2f", player.fishing_rod.wait_timer), 125, 30, 20, BLACK);
     EndDrawing();
 }

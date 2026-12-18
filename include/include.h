@@ -11,6 +11,8 @@
 # define MAX_THROWING 100
 # define THROWING_SPEED 200.0
 # define FISH_SPEED 80.0
+# define LIFE_FISH_SPEED 25.0
+# define CATCH_TIMER 3.0
 
 // Player
 # define WALK 100.0
@@ -22,6 +24,7 @@ typedef struct s_fishing_rod {
     float     fish_velocity;    // Velocity of fish
     float     fish_timer;       // How long each choice goes(up, down, stay)
     float     catch_timer;      // Time to catch a fish
+    float     fish_life;
     float     wait_timer;       // Cooldown after a fish is caught
     Vector2   hook_pos;
     bool      is_fishing;
