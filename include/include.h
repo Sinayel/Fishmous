@@ -16,8 +16,8 @@
 # define CATCH_TIMER 3.0
 
 // Player
-# define WALK 100.0
-# define RUN 200.0
+# define WALK 50.0
+# define RUN 80.0
 
 typedef struct s_fishing_rod {
     float     is_throwing;      // Value of catching fish with holding left click
@@ -25,25 +25,32 @@ typedef struct s_fishing_rod {
     float     fish_velocity;    // Velocity of fish
     float     fish_timer;       // How long each choice goes(up, down, stay)
     float     catch_timer;      // Time to catch a fish
-    float     fish_life;
-    float     wait_timer;       // Cooldown after a fish is caught
-    Vector2   hook_pos;
-    bool      is_fishing;
-    int      is_catch;
+    float     fish_life;        // Time before the fish leave (3sec)
+    float     wait_after_fishing;// Cooldown after a fish is caught
+    float     wait_for_fish;    // Cooldown for catching a fish
+    Vector2   hook_pos;         // Position of the hook in the water
+    bool      is_fishing;       // If the player is currently fishing
+    int      is_catch;          // How many fish the player actually catch
 }           t_fishing_rod;
 
 typedef struct s_player {
     float speed;
+    float velocity;             // Real speed this frame in px/s (0 when standing still)
     Vector2 pos;                // pos of player
     t_fishing_rod fishing_rod;  // fishing rod for fishing fish
 }           t_player;
 
 typedef struct s_assets {
     Texture2D background;
+    Texture2D player;       // Fisherman sprite
     Texture2D catch_bar;    // Mini-game bar (wood + water)
     Texture2D fish;         // Fish to aim in the mini-game
     Texture2D hook;         // Player box in the mini-game (white, tinted green/red)
     Texture2D bobber;       // Hook floating in the water
+    Texture2D water_mask;   // White = water that ripples
+    Shader    water;        // Water ripple shader
+    int       water_time;   // Location of "time" in the shader
+    int       water_mask_loc; // Location of "mask" in the shader
 }           t_assets;
 
 typedef struct s_game {

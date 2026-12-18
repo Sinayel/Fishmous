@@ -7,17 +7,30 @@ void update(t_player *player)
         player->speed = RUN;
     else
         player->speed = WALK;
+    // Direction from the keys (-1, 0 or 1 on each axis)
+    Vector2 dir = {0, 0};
     if(IsKeyDown(KEY_W))
-        player->pos.y -= time * player->speed;
+        dir.y -= 1;
     if(IsKeyDown(KEY_S))
-        player->pos.y += time * player->speed;
+        dir.y += 1;
     if(IsKeyDown(KEY_A))
-        player->pos.x -= time * player->speed;
+        dir.x -= 1;
     if(IsKeyDown(KEY_D))
-        player->pos.x += time * player->speed;
-    if (player->fishing_rod.wait_timer > 0)                 // Cooldown after a catch
-        player->fishing_rod.wait_timer -= time;
-    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && player->fishing_rod.wait_timer <= 0)
+        dir.x += 1;
+
+    // Normalize: a diagonal (1, 1) has a length of ~1.41, bring it back to 1
+    // so the player goes at the same speed in every direction
+    float len = sqrtf(dir.x * dir.x + dir.y * dir.y);
+    player->velocity = 0;
+    if(len > 0)
+    {
+        player->pos.x += dir.x / len * player->speed * time;
+        player->pos.y += dir.y / len * player->speed * time;
+        player->velocity = player->speed;
+    }
+    if (player->fishing_rod.wait_after_fishing > 0)                 // Cooldown after a catch
+        player->fishing_rod.wait_after_fishing -= time;
+    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && player->fishing_rod.wait_after_fishing <= 0)
         player->fishing_rod.is_throwing += time * THROWING_SPEED;
     else{
         player->fishing_rod.is_throwing -= time * THROWING_SPEED;
@@ -32,18 +45,28 @@ void update(t_player *player)
 
 void update_throw_hook(t_player *player)
 {
-    if(player->fishing_rod.wait_timer > 0)                  // Can't throw during the cooldown
+    // Waiting for a bite: checked every frame (not only on the frame the mouse is released)
+    if(player->fishing_rod.is_fishing && player->fishing_rod.wait_for_fish > 0){
+        player->fishing_rod.wait_for_fish -= GetFrameTime();
+        if(player->fishing_rod.wait_for_fish <= 0){         // A fish bites: start the mini-game
+            player->fishing_rod.catch_timer = CATCH_TIMER;
+            player->fishing_rod.fish_life = 100;
+        }
+    }
+    if(player->fishing_rod.wait_after_fishing > 0)                  // Can't throw during the cooldown
         return;
     if(player->fishing_rod.catch_timer > 0 && player->fishing_rod.fish_life > 0)
         return;                                             // Can't throw during the mini-game
     if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-        player->fishing_rod.is_fishing = false;
+        player->fishing_rod.is_fishing = false;           // Reel in: cancel the wait
+        player->fishing_rod.wait_for_fish = 0;
         return;
     }
     if(!IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
         return;
 
     player->fishing_rod.hook_pos.x = player->pos.x;
+    player->fishing_rod.wait_for_fish = 0;                  // Short/medium throw: no fish
     if(player->fishing_rod.is_throwing <= 73){
         player->fishing_rod.hook_pos.y = player->pos.y - GetRandomValue(80, 150);
         player->fishing_rod.hook_pos.x = player->pos.x + GetRandomValue(-10, 10);
@@ -55,8 +78,8 @@ void update_throw_hook(t_player *player)
     else{
         player->fishing_rod.hook_pos.y = player->pos.y - GetRandomValue(200, 300);
         player->fishing_rod.hook_pos.x = player->pos.x + GetRandomValue(-10, 10);
-        player->fishing_rod.catch_timer = CATCH_TIMER;
-        player->fishing_rod.fish_life = 100;
+        // Wait
+        player->fishing_rod.wait_for_fish = 5.0;
     }
     player->fishing_rod.is_fishing = true;                  // Bobber is in the water
 }
@@ -74,12 +97,11 @@ void update_fish(t_player *player)
         fishing_rod->catch_timer -= dt;
     if(fishing_rod->catch_timer <= 0 || fishing_rod->fish_life <= 0)  // Fish caught or escaped: wait 3sec
     {
-        fishing_rod->wait_timer = 3.0;
+        fishing_rod->wait_after_fishing = 3.0;
         fishing_rod->is_fishing = false;
         if(fishing_rod->catch_timer <= 0)
             fishing_rod->is_catch++;
     }
-    printf("dt = %f\n", fishing_rod->fish_timer);
     if (fishing_rod->fish_timer <= 0)
     {
         int old_velocity = fishing_rod->fish_velocity;

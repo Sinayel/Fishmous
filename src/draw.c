@@ -21,53 +21,80 @@ static void draw_progress_fishing_bar(t_player player, t_assets *assets)
     draw_texture_rec(assets->hook, get_hook_rect(player), hook_color);                                            // Player fishing hook
 }
 
+// Throw bar: only visible while charging. It grows from the bottom and its color
+// shows the range: green (short) -> yellow (medium) -> red (long)
 static void draw_throw_fishing_bar(t_player player)
 {
-    int x = player.pos.x - 55;
-    int top = player.pos.y - 120;
+    int   x = player.pos.x - 55;
+    int   top = player.pos.y - 120;                          // Same place as the mini-game bar
+    int   bottom = player.pos.y + 100;
+    int   full = bottom - top;                               // 220 px
+    float height = player.fishing_rod.is_throwing / 200.0f * full;   // 0..200 power -> 0..220 px
 
-    // UI Fishing: red (top) -> yellow (middle) -> green (bottom), smooth gradient
-    DrawRectangle(x, top, 30, 37, RED);
-    DrawRectangleGradientV(x, top + 37, 30, 73, RED, YELLOW);
-    DrawRectangleGradientV(x, top + 110, 30, 73, YELLOW, GREEN);
-    DrawRectangle(x, top + 183, 30, 37, GREEN);
-    // Glossy "tube" look: soft light on the left, shadow on the right
-    DrawRectangleGradientH(x + 2, top, 10, 220, Fade(WHITE, 0.55f), Fade(WHITE, 0.0f));    // Light reflection
-    DrawRectangle(x + 4, top + 2, 2, 216, Fade(WHITE, 0.45f));                             // Sharp shine line
-    DrawRectangleGradientH(x + 18, top, 12, 220, Fade(BLACK, 0.0f), Fade(BLACK, 0.3f));    // Shadow side
-    DrawRectangleLines(x, top, 30, 220, Fade(BLACK, 0.5f));                                // Outline
+    if (height <= 0)
+        return;
 
-    DrawRectangleRec(get_throw_rect(player), Fade(LIGHTGRAY, 0.8f));                                        // Player fishing hook
-    DrawRectangleRec(get_throw_shadow_rect(player), Fade(WHITE, 0.3f));                                        // Player fishing hook
+    // Gradient fixed on the whole height, but only the filled part is shown
+    BeginScissorMode(x, bottom - height, 30, height + 1);
+        DrawRectangle(x, bottom - 40, 30, 40, GREEN);
+        DrawRectangleGradientV(x, bottom - 121, 30, 81, YELLOW, GREEN);
+        DrawRectangleGradientV(x, bottom - 190, 30, 69, RED, YELLOW);
+        DrawRectangle(x, top, 30, 30, RED);
 
+        // Glossy "tube" look: soft light on the left, shadow on the right
+        DrawRectangleGradientH(x + 2, top, 10, full, Fade(WHITE, 0.55f), Fade(WHITE, 0.0f));
+        DrawRectangle(x + 4, top, 2, full, Fade(WHITE, 0.45f));
+        DrawRectangleGradientH(x + 18, top, 12, full, Fade(BLACK, 0.0f), Fade(BLACK, 0.3f));
+    EndScissorMode();
+
+    DrawRectangleLines(x, bottom - height, 30, height, Fade(BLACK, 0.5f));  // Outline
+    DrawRectangle(x, bottom - height, 30, 2, Fade(WHITE, 0.8f));           // Bright top edge
 }
 
-static void draw_player(t_player player)
+static void draw_player(t_player player, Texture2D sprite)
 {
-    DrawCircleV(player.pos, 20, GREEN);
+    float rollc = cosf(GetTime() * 2) * 2.5 ;
+    float roll = sinf(GetTime() * 2) * 2.5 ;     // Roll the player left and right to simulate water movement
+    DrawTexture(sprite, player.pos.x - sprite.width / 2 + roll, player.pos.y - sprite.height / 2 + rollc, WHITE);
 }
 
 static void draw_hook(t_fishing_rod rod, Texture2D bobber)
 {
-    float bob = sinf(GetTime() * 3) * 1.5;                   // Floats gently on the water
+    float bob = sinf(GetTime() * 3) * 1.5;                   // sinf() transforme le temps de GetTime() en une valeur qui oscille en douceur entre -1 et 1, sans a-coups
     DrawTexture(bobber, rod.hook_pos.x - bobber.width / 2, rod.hook_pos.y - bobber.height / 2 + bob, WHITE);
+}
+
+// Background with the water shader: only the pond ripples (see shaders/water.fs)
+static void draw_background(t_assets *assets)
+{
+    float time = GetTime();
+
+    SetShaderValue(assets->water, assets->water_time, &time, SHADER_UNIFORM_FLOAT);
+    BeginShaderMode(assets->water);
+        SetShaderValueTexture(assets->water, assets->water_mask_loc, assets->water_mask);
+        DrawTexture(assets->background, 0, 0, WHITE);
+    EndShaderMode();
 }
 
 void draw(t_player player, t_assets *assets)
 {
     BeginDrawing();
-        DrawTexture(assets->background, 0, 0, WHITE);
-        draw_player(player);
+        draw_background(assets);
+        draw_player(player, assets->player);
         draw_throw_fishing_bar(player);
         if(player.fishing_rod.catch_timer > 0 && player.fishing_rod.fish_life > 0)
             draw_progress_fishing_bar(player, assets);
         else if(player.fishing_rod.is_fishing)
             draw_hook(player.fishing_rod, assets->bobber);
 
+        DrawText(TextFormat("speed: %.0f", player.velocity), 1060, 10, 20, BLACK);
+        DrawText(TextFormat("fps: %d", GetFPS()), 1200, 10, 20, BLACK);
+        
         DrawText(TextFormat("timer: %.2f", player.fishing_rod.fish_timer), 10, 10, 20, BLACK);
         DrawText(TextFormat("catch: %.2f", player.fishing_rod.catch_timer), 10, 30, 20, BLACK);
-        DrawText(TextFormat("catch: %d", player.fishing_rod.is_catch), 10, 50, 20, BLACK);
+        DrawText(TextFormat("nb fish: %d", player.fishing_rod.is_catch), 10, 50, 20, BLACK);
+        DrawText(TextFormat("wait for fish: %.2f", player.fishing_rod.wait_for_fish), 110, 50, 20, BLACK);
         DrawText(TextFormat("fish life: %.2f", player.fishing_rod.fish_life), 125, 10, 20, BLACK);
-        DrawText(TextFormat("wait: %.2f", player.fishing_rod.wait_timer), 125, 30, 20, BLACK);
+        DrawText(TextFormat("wait: %.2f", player.fishing_rod.wait_after_fishing), 130, 30, 20, BLACK);
     EndDrawing();
 }
