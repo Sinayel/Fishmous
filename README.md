@@ -57,11 +57,11 @@
   <tr>
     <td align="center" width="50%">
       <img src="img/throwing_level.gif" alt="Level of throwing" /><br/>
-      <sub><b>🪝 Casting</b> — walk to the dock, charge the bar and throw at one of 3 ranges</sub>
+      <sub><b>🪝 Casting</b> — row around (the boat turns with you), time the up-and-down bar and cast into the fishing zone</sub>
     </td>
     <td align="center" width="50%">
       <img src="img/catch.gif" alt="Catching fish" /><br/>
-      <sub><b>🐟 Catching</b> — keep the box on the golden fish before it gets away</sub>
+      <sub><b>🐟 Catching</b> — a fish bites: keep the hook on it for 3 seconds before it gets away</sub>
     </td>
   </tr>
 </table>
