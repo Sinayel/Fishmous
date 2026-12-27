@@ -28,8 +28,8 @@ static void draw_throw_fishing_bar(t_player player)
     int   x = player.pos.x - 55;
     int   top = player.pos.y - 120;                          // Same place as the mini-game bar
     int   bottom = player.pos.y + 100;
-    int   full = bottom - top;                               // 220 px
-    float height = player.fishing_rod.is_throwing / 200.0f * full;   // 0..200 power -> 0..220 px
+    int   full = bottom - top;                               //  220 px
+    float height = player.fishing_rod.throwing_value / 200.0f * full;   // 0..200 power -> 0..220 px
 
     if (height <= 0)
         return;
@@ -47,22 +47,30 @@ static void draw_throw_fishing_bar(t_player player)
         DrawRectangleGradientH(x + 18, top, 12, full, Fade(BLACK, 0.0f), Fade(BLACK, 0.3f));
     EndScissorMode();
 
-    DrawRectangleLines(x, bottom - height, 30, height, Fade(BLACK, 0.5f));  // Outline
-    DrawRectangle(x, bottom - height, 30, 2, Fade(WHITE, 0.8f));           // Bright top edge
+    DrawRectangleLines(x, bottom - height, 30, height, Fade(BLACK, 0.5f));          // Outline
+    DrawRectangle(x, bottom - height, 30, 2, Fade(WHITE, 0.8f));            // Bright top edge
 }
 
 static void draw_player(t_player player, Texture2D sprite)
 {
-    float rollc = cosf(GetTime() * 2) * 2.5 ;
-    float roll = sinf(GetTime() * 2) * 2.5 ;     // Roll the player left and right to simulate water movement
-    DrawTexture(sprite, player.pos.x - sprite.width / 2 + roll, player.pos.y - sprite.height / 2 + rollc, WHITE);
+    float rollc = cosf(GetTime() * 2) * 2.5;
+    float roll = sinf(GetTime() * 2) * 2.5;
+    Rectangle source;
+    Rectangle dest;
+    Vector2 origin;
+
+    source = (Rectangle){0, 0, sprite.width, sprite.height};
+    dest = (Rectangle){player.pos.x + roll, player.pos.y + rollc, sprite.width, sprite.height};
+    origin = (Vector2){sprite.width / 2.0f, sprite.height / 2.0f};
+    DrawTexturePro(sprite, source, dest, origin, player.angle, WHITE);
 }
 
+// [Bobber] hook player
 static void draw_hook(t_fishing_rod rod, Texture2D bobber)
 {
     float bob = sinf(GetTime() * 3) * 1.5;                   // sinf() transforme le temps de GetTime() en une valeur qui oscille en douceur entre -1 et 1, sans a-coups
     DrawTexture(bobber, rod.hook_pos.x - bobber.width / 2, rod.hook_pos.y - bobber.height / 2 + bob, WHITE);
-}
+} 
 
 // Background with the water shader: only the pond ripples (see shaders/water.fs)
 static void draw_background(t_assets *assets)
@@ -76,17 +84,32 @@ static void draw_background(t_assets *assets)
     EndShaderMode();
 }
 
+static void draw_fish_pond(void)
+{
+    DrawRectangle(420,210, 200.0, 100.0, Fade(BLUE, 0.45f));
+}
+
 void draw(t_player player, t_assets *assets)
 {
     BeginDrawing();
         draw_background(assets);
         draw_player(player, assets->player);
-        draw_throw_fishing_bar(player);
+        draw_throw_fishing_bar(player); 
+        draw_fish_pond();
+        Color in_water = RED;
+        Color in_pond = RED;
+        if(player.fishing_rod.in_water)
+        {
+            if(player.fishing_rod.in_fishing_zone)
+                in_pond = GREEN;
+            in_water = GREEN;
+        }
         if(player.fishing_rod.catch_timer > 0 && player.fishing_rod.fish_life > 0)
             draw_progress_fishing_bar(player, assets);
-        else if(player.fishing_rod.is_fishing)
+        else if(player.fishing_rod.in_water)  // Fishing fish
             draw_hook(player.fishing_rod, assets->bobber);
 
+        DrawText(TextFormat("diff: %d", player.fishing_rod.difficulty), 900, 10, 20, BLACK);
         DrawText(TextFormat("speed: %.0f", player.velocity), 1060, 10, 20, BLACK);
         DrawText(TextFormat("fps: %d", GetFPS()), 1200, 10, 20, BLACK);
         
@@ -96,5 +119,7 @@ void draw(t_player player, t_assets *assets)
         DrawText(TextFormat("wait for fish: %.2f", player.fishing_rod.wait_for_fish), 110, 50, 20, BLACK);
         DrawText(TextFormat("fish life: %.2f", player.fishing_rod.fish_life), 125, 10, 20, BLACK);
         DrawText(TextFormat("wait: %.2f", player.fishing_rod.wait_after_fishing), 130, 30, 20, BLACK);
+        DrawText(TextFormat("hook in water: %d", player.fishing_rod.in_water), 130, 70, 20, in_water);
+        DrawText(TextFormat("in pond: %d", player.fishing_rod.in_fishing_zone), 20, 70, 20, in_pond);
     EndDrawing();
 }

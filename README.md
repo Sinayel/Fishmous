@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=800&color=4FC3F7&center=true&vCenter=true&width=520&lines=Cast+your+line...;Wait+for+a+bite...;Hook+a+celebrity+%F0%9F%90%9F;Don't+let+it+get+away!" alt="Typing animation" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=800&color=4FC3F7&center=true&vCenter=true&width=520&lines=Cast+your+line...;Wait+for+a+bite...;Hook+a+celebrity+%F0%9F%90%9F;Don't+let+it+get+avway!" alt="Typing animation" />
 </p>
 
 <p align="center">

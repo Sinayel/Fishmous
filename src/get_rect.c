@@ -1,6 +1,6 @@
 #include "../include/include.h"
 
-// Fishing rect to aim
+// [Fish] Fishing rect to aim
 Rectangle get_fish_rect(t_player player)
 {
     float bottom = player.pos.y + 80;
@@ -8,27 +8,26 @@ Rectangle get_fish_rect(t_player player)
                        20, 70};
 }
 
-// Fishing hook
+
+// [Hook for aim the fish] Fishing hook of player not the throwing one
 Rectangle get_hook_rect(t_player player)
 {
     float bottom = player.pos.y + 80;
-    return (Rectangle){ player.pos.x - 50, bottom - player.fishing_rod.is_throwing,
+    return (Rectangle){ player.pos.x - 50, bottom - player.fishing_rod.throwing_value,
                         20, 20 };
 }
 
-// Fishing throw
-Rectangle get_throw_rect(t_player player)
+// [Bobber] 
+Rectangle get_bobber_rect(t_player player, Texture2D bobber)
 {
-    float bottom = player.pos.y + 100;
-    float height = player.fishing_rod.is_throwing;
-    return (Rectangle){ player.pos.x - 50, bottom - height,20, height};
+    return (Rectangle){ player.fishing_rod.hook_pos.x - bobber.width / 2, player.fishing_rod.hook_pos.y - bobber.height / 2,
+                        bobber.width, bobber.height};
 }
 
-Rectangle get_throw_shadow_rect(t_player player)
+// [Pond fish] Rectangle of pond
+Rectangle get_fish_pond_rect()
 {
-    float bottom = player.pos.y + 100;
-    float height = player.fishing_rod.is_throwing;
-    return (Rectangle){ player.pos.x - 45, bottom - height,3, height};
+    return (Rectangle){420, 210, 200, 100};
 }
 
 // Return if the fish rect is hover by the hook of the player

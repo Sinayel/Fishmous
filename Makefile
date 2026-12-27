@@ -9,8 +9,10 @@ CFLAGS = -Wall -Wextra -Werror -I$(INC_DIR)
 RAYFLAGS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC_FILES = draw.c \
+			init.c \
 			get_rect.c \
-			update.c
+			update.c \
+			pond_collision.c
 
 SRC = main.c $(addprefix $(SRC_DIR)/,$(SRC_FILES))
 OBJS = $(SRC:%.c=$(OBJ_DIR)/%.o)
