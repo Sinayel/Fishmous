@@ -16,7 +16,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/status-🐟%20work%20in%20progress-26c6da?style=flat-square" alt="Status" />
-  <img src="https://img.shields.io/badge/roadmap-12%20%2F%2028%20caught-4dd0e1?style=flat-square" alt="Roadmap progress" />
+  <img src="https://img.shields.io/badge/roadmap-17%20%2F%2030%20caught-4dd0e1?style=flat-square" alt="Roadmap progress" />
   <img src="https://img.shields.io/github/last-commit/Sinayel/Fishmous?style=flat-square&color=0097a7&label=last%20cast" alt="Last commit" />
   <img src="https://img.shields.io/github/repo-size/Sinayel/Fishmous?style=flat-square&color=00838f&label=net%20weight" alt="Repo size" />
   <img src="https://img.shields.io/github/stars/Sinayel/Fishmous?style=flat-square&color=006064&label=⭐%20stars" alt="Stars" />
@@ -41,11 +41,11 @@
 
 | Step | Action | What happens |
 |:---:|---|---|
-| 🚣 **0. Move** | **W A S D**, hold **Shift** to row faster | Paddle your little boat around the lake |
-| 🪝 **1. Cast** | Hold **left click**, then release | A green → yellow → red bar fills up: the higher it goes, the further you throw. Only a long cast (red) can hook a fish |
-| ⏳ **2. Wait** | Be patient… | The bobber floats for 5 seconds before a fish bites. Click again to reel in and cancel |
-| 🐟 **3. Catch** | Hold / release **left click** | A bar appears with a hook inside: hold to move it up, release to let it drop. Keep it on the fish for 3 seconds before the fish's life runs out |
-| 😌 **4. Rest** | — | After a catch (or an escape) you wait 3 seconds before the next cast |
+| 🚣 **0. Move** | **W A S D**, hold **Shift** to row faster | Paddle your little boat around the lake. It turns toward where it goes, stays on the water, slides along the shore and can dock at the pier |
+| 🪝 **1. Cast** | Hold **left click** or **Space**, then release | A green → yellow → red bar goes up and down while you hold: release at the right moment. The higher the bar, the further the bobber flies in front of the boat. A quick tap doesn't throw |
+| ⏳ **2. Wait** | Be patient… | If the bobber lands in the fishing zone, a fish bites after a random delay: 1–3 s for a short cast, up to 3–8 s for a long one. Click again to reel in and cancel |
+| 🐟 **3. Catch** | Hold / release **left click** or **Space** | A bar appears with a hook inside: hold to move it up, release to let it drop. Keep it on the fish for 3 seconds before the fish's life runs out. Far casts give faster, harder fish |
+| 😌 **4. Rest** | — | After a catch (or an escape) you wait 1 second before the next cast |
 
 ## 🌊 Gameplay
 
@@ -88,21 +88,21 @@ make
 ## 📊 Progress
 
 <p align="center">
-  <img src="https://img.shields.io/badge/progress-~35%25-26c6da?style=for-the-badge" alt="Progress" />
-  <img src="https://img.shields.io/badge/remaining-~65%25-00838f?style=for-the-badge" alt="Remaining" />
-  <img src="https://img.shields.io/badge/ETA-7--11%20days-01579b?style=for-the-badge" alt="ETA" />
+  <img src="https://img.shields.io/badge/progress-~45%25-26c6da?style=for-the-badge" alt="Progress" />
+  <img src="https://img.shields.io/badge/remaining-~55%25-00838f?style=for-the-badge" alt="Remaining" />
+  <img src="https://img.shields.io/badge/ETA-6--9%20days-01579b?style=for-the-badge" alt="ETA" />
 </p>
 
-<p align="center"><code>🎣 ███████░░░░░░░░░░░░░ ~35%</code></p>
+<p align="center"><code>🎣 █████████░░░░░░░░░░░ ~45%</code></p>
 
 > [!TIP]
-> The roadmap says **12 / 28**: casting, the bite and the catching mini-game now work from start to finish, and the lake has its art and an animated water shader. What's left is the content: famous fish, water collision, more lakes and progression.
+> The roadmap says **17 / 30**: the boat now stays on the water, turns and throws in the direction it faces, the cast bar has a timing challenge and far casts give harder fish. What's left is the content: famous fish, a real "bait in the water" check, more lakes and progression.
 
 | Area | What's left | Progress | Estimate |
 |---|---|:---:|:---:|
 | 🪝 **Catching** | Done ✅ (balancing only) | `▓▓▓▓▓▓▓▓▓▓` | — |
-| 🐠 **Fish** | Random bite delay, fish data, rarity-based picking | `▓▓░░░░░░░░` | 1–2 days |
-| 🏞️ **Lakes** | Water collision, bait-in-water check, new lakes & unlocks | `▓░░░░░░░░░` | 2–3 days |
+| 🐠 **Fish** | Fish data, rarity-based picking, famous fish sprites | `▓▓▓▓░░░░░░` | 1–2 days |
+| 🏞️ **Lakes** | Real bait-in-water check, new lakes & unlocks | `▓▓▓░░░░░░░` | 2 days |
 | 🎒 **Progression** | Inventory, shop & better rods, save / load | `░░░░░░░░░░` | ~3 days |
 | ✨ **Polish** | Main menu, pause, sounds & music | `░░░░░░░░░░` | 1–2 days |
 | 🎨 **Art** | Famous fish sprites, menus | `▓▓▓▓▓▓░░░░` | 1–2 days |
@@ -112,32 +112,33 @@ make
 ## 🗺️ Roadmap
 
 <details open>
-<summary><b>🧍 Player</b> — 4 / 6</summary>
+<summary><b>🧍 Player</b> — 6 / 7</summary>
 
 - [x] Move around the map (same speed in every direction, Shift to go faster)
-- [x] Charge the throw with a progress bar
-- [x] Throw the bait on release (more charge = further throw)
+- [x] Charge the throw with a bar that goes up and down (left click or Space)
+- [x] Throw the bait on release in front of the boat (more charge = further throw)
 - [x] Player sprite: a fisherman in a little boat that gently rocks on the water
+- [x] The boat turns toward the direction it moves
+- [x] Can't leave the water: the boat slides along the shore and can dock at the pier
 - [ ] Reel the bait back in (with an animation)
-- [ ] Can't leave the water / walk on the shore
 
 </details>
 
 <details open>
-<summary><b>🏞️ Lakes</b> — 0 / 4</summary>
+<summary><b>🏞️ Lakes</b> — 1 / 4</summary>
 
-- [ ] First lake, with water the player can't walk on
-- [ ] Detect whether the bait lands in the water
+- [x] First lake, with a collision mask so the boat stays on the water
+- [ ] Detect whether the bait lands in the water (only a test fishing zone for now)
 - [ ] More lakes, each with its own fish
 - [ ] Unlock new lakes by catching fish
 
 </details>
 
 <details open>
-<summary><b>🐠 Fish</b> — 1 / 5</summary>
+<summary><b>🐠 Fish</b> — 2 / 5</summary>
 
-- [x] Wait before a bite (5 s after a long cast)
-- [ ] Make the bite delay random
+- [x] Wait before a bite, only if the bobber lands in the fishing zone
+- [x] Random bite delay, longer for far casts
 - [ ] Fish data: name, sprite, rarity, difficulty, price
 - [ ] Pick a random fish based on lake and rarity
 - [ ] Draw the famous fish
@@ -145,13 +146,14 @@ make
 </details>
 
 <details open>
-<summary><b>🪝 Catching</b> — 5 / 5</summary>
+<summary><b>🪝 Catching</b> — 6 / 6</summary>
 
 - [x] Box that goes up on left click and drops on release
 - [x] Fish that moves up and down the bar
 - [x] Catch timer: goes down only while the fish is in the box
 - [x] Win or lose the fish (the fish's life runs out = it gets away)
-- [x] 3 second rest after each catch
+- [x] Fish difficulty depends on the cast range (far = faster fish)
+- [x] Short rest after each catch
 
 </details>
 
