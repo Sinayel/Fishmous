@@ -10,11 +10,15 @@ int main(void)
 
     while(!WindowShouldClose())
     {
-        update(&game.player, &game.assets);
-        update_throw_hook(&game.player);
-        if(game.player.fishing_rod.catch_timer > 0 && game.player.fishing_rod.fish_life > 0)
-            update_fish(&game.player);
-        draw(game.player, &game.assets);
+        update_menu(&game.menu, player_is_on(game.player), &game.keys);
+        if(game.menu.page == PAGE_NONE)     // Menu open = game paused (a click must not throw the hook)
+        {
+            update(&game.player, &game.assets, game.keys);
+            update_throw_hook(&game.player, game.keys, game.assets);
+            if(game.player.minigame.catch_timer > 0 && game.player.minigame.fish_life > 0)
+                minigame(&game.player);
+        }
+        draw(game.player, &game.assets, &game.menu, game.keys);
     }
 
     unload_texture(&game);

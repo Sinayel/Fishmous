@@ -5,18 +5,20 @@ SRC_DIR = src
 OBJ_DIR = obj
 INC_DIR = include
 
-CFLAGS = -Wall -Wextra -Werror -I$(INC_DIR)
+CFLAGS = -Wall -Wextra -Werror -isystem $(INC_DIR)
 RAYFLAGS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC_FILES = draw.c \
 			init.c \
 			get_rect.c \
 			update.c \
-			pond_collision.c
+			pond_collision.c \
+			menu.c \
+			keys.c
 
 SRC = main.c $(addprefix $(SRC_DIR)/,$(SRC_FILES))
 OBJS = $(SRC:%.c=$(OBJ_DIR)/%.o)
-HEADER = $(INC_DIR)/include.h
+HEADER = $(INC_DIR)/include.h $(INC_DIR)/gui_menu.h $(INC_DIR)/keys.h
 
 NAME = Fishmous
 

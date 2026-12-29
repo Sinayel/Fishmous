@@ -4,10 +4,9 @@
 Rectangle get_fish_rect(t_player player)
 {
     float bottom = player.pos.y + 80;
-    return (Rectangle){player.pos.x  - 50, bottom - player.fishing_rod.fish_pos,
+    return (Rectangle){player.pos.x  - 50, bottom - player.minigame.fish_pos,
                        20, 70};
 }
-
 
 // [Hook for aim the fish] Fishing hook of player not the throwing one
 Rectangle get_hook_rect(t_player player)
@@ -34,4 +33,9 @@ Rectangle get_fish_pond_rect()
 bool hover_rectangle(t_player player)
 {
     return (CheckCollisionRecs(get_fish_rect(player), get_hook_rect(player)));
+}
+
+bool player_is_on(t_player player)
+{
+    return (CheckCollisionCircleRec(player.pos, 5.0, (Rectangle){ 800, 470, 20, 20 }));
 }

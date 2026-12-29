@@ -89,7 +89,22 @@ static void draw_fish_pond(void)
     DrawRectangle(420,210, 200.0, 100.0, Fade(BLUE, 0.45f));
 }
 
-void draw(t_player player, t_assets *assets)
+static void draw_fish_inventory(t_assets *assets, int x, int y)
+{
+    Rectangle src;
+    Rectangle dst;
+    Vector2 origin;
+
+    // y = 0 1ere ligne, y = 32 2eme ligne
+    // x = 0 1er sprite, x = 32 2eme, x = 64 3eme, x = 96 4eme
+    src = (Rectangle){ x, y,  32, 32};  // Taille image src et la quelle prendre sur la spritesheet
+    dst = (Rectangle){ ((WIDTH - MENU_W) + MENU_W) / 2.0f, ((HEIGHT - MENU_H) + MENU_H) / 2.0f , 64, 64 };  // Taille du sprite a afficher sur l'ecran et position de l'image sur l'ecran
+    origin = (Vector2){ 64 / 2.0f, 64 / 2.0f };   // Position de l'image sur l'ecran
+
+    DrawTexturePro(assets->fish_img, src, dst, origin, 0.0, WHITE);
+}
+
+void draw(t_player player, t_assets *assets, GuiMenuState *menu, t_keys keys)
 {
     BeginDrawing();
         draw_background(assets);
@@ -104,22 +119,28 @@ void draw(t_player player, t_assets *assets)
                 in_pond = GREEN;
             in_water = GREEN;
         }
-        if(player.fishing_rod.catch_timer > 0 && player.fishing_rod.fish_life > 0)
+        if(player.minigame.catch_timer > 0 && player.minigame.fish_life > 0)
             draw_progress_fishing_bar(player, assets);
         else if(player.fishing_rod.in_water)  // Fishing fish
             draw_hook(player.fishing_rod, assets->bobber);
 
-        DrawText(TextFormat("diff: %d", player.fishing_rod.difficulty), 900, 10, 20, BLACK);
+        DrawText(TextFormat("diff: %d", player.minigame.difficulty), 900, 10, 20, BLACK);
         DrawText(TextFormat("speed: %.0f", player.velocity), 1060, 10, 20, BLACK);
         DrawText(TextFormat("fps: %d", GetFPS()), 1200, 10, 20, BLACK);
         
-        DrawText(TextFormat("timer: %.2f", player.fishing_rod.fish_timer), 10, 10, 20, BLACK);
-        DrawText(TextFormat("catch: %.2f", player.fishing_rod.catch_timer), 10, 30, 20, BLACK);
-        DrawText(TextFormat("nb fish: %d", player.fishing_rod.is_catch), 10, 50, 20, BLACK);
+        DrawText(TextFormat("timer: %.2f", player.minigame.fish_timer), 10, 10, 20, BLACK);
+        DrawText(TextFormat("catch: %.2f", player.minigame.catch_timer), 10, 30, 20, BLACK);
+        DrawText(TextFormat("nb fish: %d", player.fish_count), 10, 50, 20, BLACK);
         DrawText(TextFormat("wait for fish: %.2f", player.fishing_rod.wait_for_fish), 110, 50, 20, BLACK);
-        DrawText(TextFormat("fish life: %.2f", player.fishing_rod.fish_life), 125, 10, 20, BLACK);
+        DrawText(TextFormat("fish life: %.2f", player.minigame.fish_life), 125, 10, 20, BLACK);
         DrawText(TextFormat("wait: %.2f", player.fishing_rod.wait_after_fishing), 130, 30, 20, BLACK);
         DrawText(TextFormat("hook in water: %d", player.fishing_rod.in_water), 130, 70, 20, in_water);
         DrawText(TextFormat("in pond: %d", player.fishing_rod.in_fishing_zone), 20, 70, 20, in_pond);
+
+        GuiMenu(menu, keys);      // Last: drawn on top of everything
+
+        if(player.catch_fish.is_catch){
+            draw_fish_inventory(assets, 0, 0); // Trumpfish
+        }
     EndDrawing();
 }
