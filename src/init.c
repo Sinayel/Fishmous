@@ -9,6 +9,7 @@ t_game init(t_game *game)
     game->player.pos.y = 500;
     game->player.angle = -45.0;
     game->player.fish_count = 0;
+    init_wake(&game->player.wake);
 
     // Minigame
     game->player.minigame.fish_pos = 120;

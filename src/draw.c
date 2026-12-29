@@ -108,6 +108,7 @@ void draw(t_player player, t_assets *assets, GuiMenuState *menu, t_keys keys)
 {
     BeginDrawing();
         draw_background(assets);
+        draw_wake(player.wake);                 // Under the boat
         draw_player(player, assets->player);
         draw_throw_fishing_bar(player); 
         draw_fish_pond();

@@ -20,6 +20,16 @@
 # define WALK 50.0
 # define RUN 80.0
 
+// Wake (trail of circles behind the boat, see src/wake.c)
+# define WAKE_MAX 128           // Max circles alive at the same time
+# define WAKE_LIFE 2.0          // Time a circle lives, in sec (= length of the trail)
+# define WAKE_STEP 2.0          // Distance between two circles, in px (small = continuous line)
+# define WAKE_BACK 32.0         // Distance from the boat center to where the trail starts (back of the boat)
+# define WAKE_FOLLOW 10.0        // How fast the trail start follows the back of the boat when it turns
+# define WAKE_RADIUS_START 4.0  // Radius of a new circle, in px
+# define WAKE_RADIUS_END 10.0   // Radius at the end of its life
+# define WAKE_ALPHA 0.1         // Opacity of a new circle (low: the circles overlap and add up)
+
 typedef struct s_catch {
     int             rarity;       // 0 = basic, 1 = normal, 2 = epic, 3 = legendary, 6 = god
     float           size;         // Size of the fish, The bigger it is, the more expensive it is
@@ -45,6 +55,19 @@ typedef struct s_fishing_rod {
     bool            in_fishing_zone;
 }               t_fishing_rod;
 
+typedef struct s_wake_point {
+    Vector2         pos;
+    float           life;               // Time left, 0 = dead
+}               t_wake_point;
+
+typedef struct s_wake {
+    t_wake_point    point[WAKE_MAX];
+    int             next;               // Next circle of the array to use
+    Vector2         tail;               // Where the next circle goes: slides to the back of the boat
+    Vector2         last;               // Position of the last circle put
+    bool            was_moving;         // Boat was moving last frame
+}               t_wake;
+
 typedef struct s_player {
     float           speed;
     float           velocity;           // Real speed this frame in px/s (0 when standing still)
@@ -54,6 +77,7 @@ typedef struct s_player {
     t_fishing_rod   fishing_rod;        // fishing rod for fishing fish
     t_catch         catch_fish;
     t_minigame      minigame;
+    t_wake          wake;               // Trail of circles behind the boat
 }               t_player;
 
 typedef struct s_assets {
@@ -95,6 +119,11 @@ void            update_throw_hook(t_player *player, t_keys keys, t_assets assets
 bool            move_in_water(t_player *player, Image mask, Vector2 step);   // Move the boat only on the white part of the mask
 bool            can_turn(t_player *player, Image mask, float angle);         // Can the boat turn here without touching the shore
 bool            is_water(Image mask, float x, float y);
+
+// --- Wake (src/wake.c) ---
+void            init_wake(t_wake *wake);
+void            update_wake(t_wake *wake, t_player player); // Add circles behind the boat when it moves
+void            draw_wake(t_wake wake);
 
 // --- Draw ---
 void            draw(t_player player, t_assets *assets, GuiMenuState *menu, t_keys keys);    // Draw Player, UI, Timer...

@@ -14,7 +14,8 @@ SRC_FILES = draw.c \
 			update.c \
 			pond_collision.c \
 			menu.c \
-			keys.c
+			keys.c \
+			wake.c
 
 SRC = main.c $(addprefix $(SRC_DIR)/,$(SRC_FILES))
 OBJS = $(SRC:%.c=$(OBJ_DIR)/%.o)

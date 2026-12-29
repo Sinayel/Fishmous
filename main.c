@@ -14,6 +14,7 @@ int main(void)
         if(game.menu.page == PAGE_NONE)     // Menu open = game paused (a click must not throw the hook)
         {
             update(&game.player, &game.assets, game.keys);
+            update_wake(&game.player.wake, game.player);
             update_throw_hook(&game.player, game.keys, game.assets);
             if(game.player.minigame.catch_timer > 0 && game.player.minigame.fish_life > 0)
                 minigame(&game.player);
